@@ -18,6 +18,27 @@ uv run emp-mgmt-python
 
 -- dev
 uv run emp-mgmt-python --reload
+uv run --with debugpy  emp-mgmt-python --reload
+```
+
+## debug in vs code
+
+```powershell
+
+"configurations": [
+        {
+            "name": "Python Debugger: FastAPI",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "emp_mgmt_python.main:app",
+                "--reload"
+            ],
+            "jinja": true
+        }
+    ]
+
 ```
 
 ## Swagger page
