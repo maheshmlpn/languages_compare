@@ -1,5 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from emp_mgmt_python.database.employee_db_context import EmployeeDBContext
 from emp_mgmt_python.models.employee_dto import EmployeeDTO
@@ -32,3 +33,27 @@ def get_employees():
         result = connection.execute(text("SELECT * FROM employees"))
         employees = [to_employee(row) for row in result]
     return {"employees": employees}
+
+@router.post("/add_employee")
+def add_employee(employee: EmployeeDTO):
+    with employee_db.db.engine.begin() as connection:
+        try:
+            connection.execute(
+                text("""
+                    INSERT INTO employees (first_name, last_name, email, phone_number, hire_date, job_title, salary)
+                    VALUES (:first_name, :last_name, :email, :phone_number, :hire_date, :job_title, :salary)
+                """),
+                {
+                    "first_name": employee.first_name,
+                    "last_name": employee.last_name,
+                    "email": employee.email,
+                    "phone_number": employee.phone_number,
+                    "hire_date": employee.hire_date,
+                    "job_title": employee.job_title,
+                    "salary": float(employee.salary)
+                }
+            )   
+        except SQLAlchemyError as e:
+            raise HTTPException(status_code=400, detail=f"Error adding employee: {str(e)}")
+        
+    return {"message": "Employee added successfully"}
