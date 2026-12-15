@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from sqlalchemy import text
 
 from emp_mgmt_python.database.employee_db_context import EmployeeDBContext
 from emp_mgmt_python.models.employee_dto import EmployeeDTO
@@ -22,12 +23,12 @@ def to_employee(row):
 @router.get("/health")
 def health_check():
     with employee_db.db.engine.connect() as connection:
-        connection.execute("SELECT 1 FROM employees limit 1")
+        connection.execute(text("SELECT 1 FROM employees limit 1"))
     return {"status": "healthy"}
 
 @router.get("/get_employees")
 def get_employees():
     with employee_db.db.engine.connect() as connection:
-        result = connection.execute("SELECT * FROM employees")
+        result = connection.execute(text("SELECT * FROM employees"))
         employees = [to_employee(row) for row in result]
     return {"employees": employees}
