@@ -22,4 +22,29 @@ public class EmployeeController {
         // Logic to retrieve all employees from the database
         return employeeService.getAllEmployees();
     }  
+
+
+    @GetMapping("/employees/{id}")
+    public Employee getEmployeeById(@PathVariable Long id) {
+        // Logic to retrieve an employee by ID from the database
+        return employeeService.getEmployeeById(id);
+    }
+
+    @PostMapping("/employees")
+    public Employee createEmployee(@RequestBody Employee employee) {
+        // Logic to create a new employee in the database
+        return employeeService.createEmployee(employee);
+    }
+
+    @PutMapping("/employees/{id}")
+    public Employee updateEmployee(@PathVariable Long id, @RequestBody Employee employeeDetails) {
+        // Logic to update an existing employee in the database
+        return employeeService.updateEmployee(id, employeeDetails);
+    }
+
+    @DeleteMapping("/employees/{id}")
+    public void deleteEmployee(@PathVariable Long id) {
+        // Logic to delete an employee by ID from the database
+        employeeService.deleteEmployee(id);
+    }
 }
