@@ -1,0 +1,18 @@
+# Getting started
+
+We will try to create spring boot web api in vs code as one single IDE for python/java/dotnet
+
+# VS code settings
+
+Extensions required  - Note with extension pack others should be installed automatically
+1) Extension Pack for Java
+2) Maven for Java
+3) Spring Boot Extension Pack
+4) Project Manager for Java
+
+# Create project in vs code
+1) ctrl + shift + p
+2) open spring.initializr.maven-project
+3) enter group id and artifact id
+4) Once loaded automatically your left menu should show loaded with "Java Projects"
+5) We will be using lombok as standard dependency injection
