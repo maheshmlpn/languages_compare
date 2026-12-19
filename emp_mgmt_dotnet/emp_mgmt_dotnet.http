@@ -1,0 +1,6 @@
+@emp_mgmt_dotnet_HostAddress = http://localhost:5227
+
+GET {{emp_mgmt_dotnet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
