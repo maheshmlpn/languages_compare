@@ -65,3 +65,21 @@ uv run uvicorn emp_mgmt_python.main:app --reload --host 127.0.0.1 --port 8000
 Change `--port` to use another port. Use `--host 0.0.0.0` only when the server needs to accept connections from other devices on the network.
 
 The employee endpoint is `GET /api/v1/emp/get_employees`.
+
+
+
+# Build docker image
+
+```powershell
+docker build -t emp_mgmt_python -f Dockerfile .
+```
+
+# Run docker container
+
+## Run in terminal
+
+```powershell
+docker run --rm -p 8080:8000 emp_mgmt_python
+```
+## Run in background / detached mode
+
