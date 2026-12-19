@@ -49,3 +49,5 @@ docker run --rm -p 8080:8080 emp_mgmt_java
 ```powershell
 docker run --rm -d 8080:8080 emp_mgmt_java
 ```
+
+<img width="1833" height="946" alt="image" src="https://github.com/user-attachments/assets/7e3fd3e3-b7a1-4b48-a751-7eebcbb26273" />
