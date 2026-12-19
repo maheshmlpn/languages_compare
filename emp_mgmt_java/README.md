@@ -30,3 +30,22 @@ Extensions required  - Note with extension pack others should be installed autom
 
 # Swagger API page
 1) Since we added springdoc-openapi-starter-webmvc-ui automatically rest apis will be shown on path http://localhost:8080/swagger-ui/index.html
+
+# Build docker image
+
+```powershell
+docker build -t emp_mgmt_java -f Dockerfile .
+```
+
+# Run docker container
+
+## Run in terminal
+
+```powershell
+docker run --rm -p 8080:8080 emp_mgmt_java
+```
+## Run in background / detached mode
+
+```powershell
+docker run --rm -d 8080:8080 emp_mgmt_java
+```
