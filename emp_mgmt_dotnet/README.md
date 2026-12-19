@@ -61,3 +61,5 @@ docker run --rm -p 8080:8080 -e ASPNETCORE_ENVIRONMENT=Development emp_mgmt_dotn
 Note: ASPNETCORE_ENVIRONMENT=Development we given since program we mentioned to enable for dev enviornment only
 
 Open Swagger at http://localhost:8080/swagger/index.html. The `-p 8080:8080` option publishes the container's HTTP port on your machine, and Development enables Swagger in this app.
+
+<img width="1491" height="847" alt="image" src="https://github.com/user-attachments/assets/b07a6b76-c00d-4d74-82c7-2bb13f47379f" />
