@@ -45,3 +45,19 @@ note : Swashbuckle.AspNetCore nuget reference will add swagger package but need 
 ```
 
 http://localhost:5227/swagger/index.html
+
+# Build docker image
+
+```powershell
+docker build -t emp_mgmt_dotnet -f Dockerfile .
+docker run --rm -p 8080:8080 -e ASPNETCORE_ENVIRONMENT=Development emp_mgmt_dotnet
+```
+
+# Run docker container
+
+```powershell
+docker run --rm -p 8080:8080 -e ASPNETCORE_ENVIRONMENT=Development emp_mgmt_dotnet
+```
+Note: ASPNETCORE_ENVIRONMENT=Development we given since program we mentioned to enable for dev enviornment only
+
+Open Swagger at http://localhost:8080/swagger/index.html. The `-p 8080:8080` option publishes the container's HTTP port on your machine, and Development enables Swagger in this app.
