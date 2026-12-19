@@ -81,5 +81,7 @@ docker build -t emp_mgmt_python -f Dockerfile .
 ```powershell
 docker run --rm -p 8080:8000 emp_mgmt_python
 ```
-## Run in background / detached mode
+
+<img width="1874" height="788" alt="image" src="https://github.com/user-attachments/assets/e3c9f95d-a285-44a1-afaf-6538a36f5098" />
+
 
