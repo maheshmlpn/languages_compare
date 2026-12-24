@@ -4,3 +4,6 @@
 /emp_mgmt_python/src/emp_mgmt_python/models/__pycache__/*.pyc
 /emp_mgmt_python/src/emp_mgmt_python/database/employeemgmr.db
 /emp_mgmt_java/data/*.db
+/emp_mgmt_dotnet/bin
+/emp_mgmt_dotnet/obj
+/emp_mgmt_dotnet/data/*.db
