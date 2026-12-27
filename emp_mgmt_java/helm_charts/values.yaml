@@ -1,0 +1,12 @@
+namespace:
+  create: false
+  name: business-apis
+
+replicaCount: 2
+
+image:
+  repository: 650952960223.dkr.ecr.eu-north-1.amazonaws.com/mlpn-ecr-2026
+  tag: emp_mgmt_java
+  pullPolicy: Always
+
+containerPort: 8080

@@ -87,7 +87,46 @@ To delete only the `emp_mgmt_java` tag and keep `latest`:
 ```powershell
 aws ecr batch-delete-image --repository-name mlpn-ecr-2026 --region eu-north-1 --image-ids imageTag=emp_mgmt_java
 ```
-
 These commands delete image tags, not the ECR repository.
+
+## Create the helm deployment
+
+aws eks update-kubeconfig --region eu-north-1 --name mlpn-eks-aws-cluster
+
+Note: for this we need to add the IAM user to cluster admin
+kubectl create namespace business-apis
+
+when you inside the helm chart folder
+```powershell 
+helm upgrade --install .\emp-mgmt-java `
+  --namespace business-apis `
+  --set namespace.create=true
+```
+
+verify 
+```powershell
+kubectl get deploy,pods -n business-apis -o wide
+helm status emp-mgmt-java -n business-apis
+```
+
+1. Check Startup Logs for Spring Boot & Port 8080
+```powershell
+kubectl logs -n business-apis emp-mgmt-java-77b45fc678-h6hpc --tail=100
+```
+
+2. Confirm the Pod / Deployment Spec Declares Port 8080
+```powershell
+kubectl get deployment emp-mgmt-java -n business-apis -o jsonpath='{.spec.template.spec.containers[*].ports}'
+```
+
+3. Test HTTP Traffic on Port 8080 via port-forward
+```powershell
+kubectl port-forward -n business-apis pod/emp-mgmt-java-77b45fc678-h6hpc 8080:8080
+```
+
+4. Once service is also deployed 
+```powershell
+kubectl get svc,ep,ingress -n business-apis -o wide
+```
 
 <img width="1833" height="946" alt="image" src="https://github.com/user-attachments/assets/7e3fd3e3-b7a1-4b48-a751-7eebcbb26273" />

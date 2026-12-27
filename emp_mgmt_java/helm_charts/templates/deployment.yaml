@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emp-mgmt-java
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app: emp-mgmt-java
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: emp-mgmt-java
+  template:
+    metadata:
+      labels:
+        app: emp-mgmt-java
+    spec:
+      containers:
+        - name: emp-mgmt-java
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.containerPort }}
