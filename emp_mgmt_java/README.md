@@ -130,3 +130,8 @@ kubectl get svc,ep,ingress -n business-apis -o wide
 ```
 
 <img width="1833" height="946" alt="image" src="https://github.com/user-attachments/assets/7e3fd3e3-b7a1-4b48-a751-7eebcbb26273" />
+
+Deployed to EKS
+
+<img width="1741" height="563" alt="image" src="https://github.com/user-attachments/assets/4a4771d6-727f-42bf-bcf3-5877b14338d3" />
+
